@@ -1,0 +1,331 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background-color: #111;
+    color: #eee;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    z-index: 1000;
+}
+
+nav .logo {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #eee;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #c2a878; 
+}
+
+.hero {
+    height: 100vh;
+    background: url("https://i.pinimg.com/1200x/fc/0f/40/fc0f40fbf6a4abafec88a29b83fe6c8b.jpg") no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.5);
+    padding: 40px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    letter-spacing: 3px;
+}
+
+.hero p {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.categories {
+    padding: 100px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    background-color: #1a1a1a;
+}
+
+.card {
+    background-color: #222;
+    padding: 60px 40px;
+    width: 250px;
+    text-align: center;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background-color: #2a2a2a;
+}
+
+.card h2 {
+    color: #c2a878;
+}
+
+.gallery {
+    padding: 120px 40px;
+    text-align: center;
+}
+
+.gallery h1 {
+    margin-bottom: 50px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.photo img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.photo p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+.context {
+    width: 100%;
+    max-width: 900px;
+    margin: 120px auto;
+    padding: 50px;
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid #c2a878;
+    backdrop-filter: blur(6px);
+    text-align: justify;
+}
+
+.context h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: #c2a878;
+}
+
+.context p {
+    line-height: 1.9;
+    font-size: 17px;
+    color: #ddd;
+}
+
+.astro-page {
+    background: linear-gradient(to bottom, #000000, #0d1b2a);
+}
+
+.astro-page h1,
+.astro-page h2 {
+    text-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+.forest-page .photo img {
+    transition: 0.5s;
+    filter: brightness(0.8);
+}
+
+.forest-page .photo:hover img {
+    transform: scale(1.1);
+    filter: brightness(1);
+}
+
+.forest-hero {
+    height: 50vh;
+    background: url("https://th.bing.com/th/id/R.6e3d4fb05ad0e71f2a0b25a8458c16fc?rik=JzJuoJA3aIgQPg&riu=http%3a%2f%2fwww.pixelstalk.net%2fwp-content%2fuploads%2f2016%2f10%2fWallpapers-HD-Forest.jpg&ehk=VHMu4RN8a8LsGvKXxyD1%2b4wFrKTM%2b5MyyUmE5Y%2fvgBc%3d&risl=&pid=ImgRaw&r=0") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.forest-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.forest-hero h1 {
+    position: relative;
+    font-size: 42px;
+    letter-spacing: 3px;
+    color: #c2a878;
+}
+
+.mini-hero {
+    height: 40vh;
+    background: url("https://i.pinimg.com/1200x/fd/4f/62/fd4f628644c7813ed94e0493e5e50f08.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mini-hero h1 {
+    font-size: 40px;
+    background: rgba(0,0,0,0.5);
+    padding: 20px 40px;
+}
+
+.photo {
+    position: relative;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.photo:hover img {
+    transform: scale(1.1);
+}
+
+.photo::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    text-align: center;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.photo:hover::after {
+    opacity: 1;
+}
+
+footer {
+    background: rgba(0,0,0,0.8);
+    padding: 30px 20px;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+
+.footer-content p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+.footer-content p:last-child {
+    color: #c2a878;
+}
+
+.about-hero {
+    background: url("https://i.pinimg.com/736x/6c/07/8e/6c078ecba6977d307185d314f3a8f48f.jpg") center/cover no-repeat;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-overlay {
+    text-align: center;
+    color: white;
+}
+
+.about-hero h1 {
+    font-size: 80px;
+    font-family: serif;
+}
+
+.about-main {
+    background: #063f55;
+    color: rgb(216, 205, 154);
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    padding: 100px 60px;
+    gap: 40px;
+}
+
+.vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 70px;
+    opacity: 0.2;
+}
+
+.about-images img {
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.about-process {
+    display: flex;
+    background: #816109;
+    color: rgb(216, 205, 154);
+    padding: 100px 60px;
+    gap: 60px;
+}
+
+.process-img img {
+    width: 400px;
+    border-radius: 15px;
+}
+
+.about-quote {
+    background: url("https://i.pinimg.com/1200x/e5/7d/50/e57d509746579cd54b6cb4c6df97dc5e.jpg") center/cover no-repeat;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.about-quote h2 {
+    color: rgb(255, 244, 214);
+    font-size: 40px;
+    width: 70%;
+}
+
+.about-content h3 {
+    margin-top: 60px;
+}
+
+.about-content p {
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
